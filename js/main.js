@@ -144,8 +144,8 @@ document.addEventListener('DOMContentLoaded', () => {
           const dist = Math.sqrt(dx * dx + dy * dy);
 
           if (dist < 130) {
-            const alpha = (1 - dist / 130) * 0.22;
-            ctx.strokeStyle = `rgba(121, 181, 250, ${alpha})`;
+            const alpha = (1 - dist / 130) * 0.28;
+            ctx.strokeStyle = `rgba(40, 120, 213, ${alpha})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
@@ -173,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
           p.y -= (mdy / mdist) * 0.6;
         }
 
-        ctx.fillStyle = 'rgba(121, 181, 250, 0.7)';
+        ctx.fillStyle = 'rgba(40, 120, 213, 0.6)';
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fill();

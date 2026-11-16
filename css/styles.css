@@ -515,19 +515,19 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ==========================================================================
-   Section 1: Hero (Modern Immersive Background Video & Wide Visual Experience)
+   Section 1: Hero (Modern Light & Luminous Banner with Ambient Video)
    ========================================================================== */
 .hero-section {
   position: relative;
   min-height: clamp(680px, 88vh, 940px);
   display: flex;
   align-items: center;
-  background-color: var(--color-navy);
-  color: var(--color-white);
+  background-color: #F6F9FD;
+  color: var(--color-navy);
   overflow: hidden;
   padding-top: clamp(64px, 8vw, 104px);
   padding-bottom: clamp(64px, 8vw, 104px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid var(--color-border);
 }
 
 /* Background Ambient Video Layer */
@@ -550,20 +550,20 @@ h1, h2, h3, h4, h5, h6 {
   height: auto;
   transform: translate(-50%, -50%);
   object-fit: cover;
-  opacity: 0.32;
-  filter: saturate(1.1) brightness(0.9);
+  opacity: 0.22;
+  filter: saturate(1.15) brightness(1.1) contrast(0.95);
   transition: opacity 0.8s ease;
 }
 
-/* Fallback & Visual Overlay */
+/* Luminous Light Nordic Glass Overlay */
 .hero-bg-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     135deg,
-    rgba(14, 30, 52, 0.93) 0%,
-    rgba(20, 43, 73, 0.84) 50%,
-    rgba(10, 25, 43, 0.96) 100%
+    rgba(246, 249, 253, 0.94) 0%,
+    rgba(235, 243, 252, 0.86) 50%,
+    rgba(255, 255, 255, 0.95) 100%
   );
   z-index: 1;
 }
@@ -576,7 +576,7 @@ h1, h2, h3, h4, h5, h6 {
   height: 100%;
   z-index: 2;
   pointer-events: none;
-  opacity: 0.65;
+  opacity: 0.75;
 }
 
 .hero-container {
@@ -603,21 +603,21 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #79B5FA;
+  color: var(--color-blue);
   margin-bottom: var(--space-md);
-  background: rgba(40, 120, 213, 0.15);
+  background: var(--color-pale-blue);
   padding: 6px 14px;
   border-radius: var(--radius-full);
-  border: 1px solid rgba(121, 181, 250, 0.25);
-  backdrop-filter: blur(6px);
+  border: 1px solid rgba(40, 120, 213, 0.25);
+  box-shadow: 0 2px 8px rgba(40, 120, 213, 0.08);
 }
 
 .hero-pulse-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #27D995;
-  box-shadow: 0 0 0 4px rgba(39, 217, 149, 0.25);
+  background-color: var(--color-teal);
+  box-shadow: 0 0 0 4px rgba(22, 133, 107, 0.2);
 }
 
 .hero-main-heading {
@@ -625,13 +625,13 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.0;
   letter-spacing: -0.04em;
   font-weight: 800;
-  color: var(--color-white);
+  color: var(--color-navy);
   margin-bottom: var(--space-md);
 }
 
 .hero-main-heading span.gradient-word {
-  color: #55A1F6;
-  background: linear-gradient(135deg, #79B5FA 0%, #2878D5 100%);
+  color: var(--color-blue);
+  background: linear-gradient(135deg, var(--color-blue) 0%, #155bb3 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -639,7 +639,7 @@ h1, h2, h3, h4, h5, h6 {
 .hero-headline {
   font-size: clamp(1.45rem, 2.4vw, 2.1rem);
   font-weight: 600;
-  color: #E2ECF8;
+  color: var(--color-navy);
   line-height: 1.25;
   letter-spacing: -0.02em;
   margin-bottom: var(--space-md);
@@ -648,7 +648,7 @@ h1, h2, h3, h4, h5, h6 {
 .hero-description {
   font-size: clamp(1.1rem, 1.3vw, 1.25rem);
   line-height: 1.7;
-  color: #B5CCE6;
+  color: var(--color-text-muted);
   margin-bottom: var(--space-xl);
   max-width: 720px;
 }
@@ -667,7 +667,7 @@ h1, h2, h3, h4, h5, h6 {
   flex-wrap: wrap;
   gap: 24px;
   padding-top: var(--space-md);
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: 1px solid var(--color-border);
 }
 
 .hero-trust-label {
@@ -675,7 +675,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #79B5FA;
+  color: var(--color-blue);
 }
 
 .hero-trust-items {
@@ -685,7 +685,7 @@ h1, h2, h3, h4, h5, h6 {
   gap: 16px;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #D6E6F7;
+  color: var(--color-text);
 }
 
 .hero-trust-dot {
@@ -695,15 +695,15 @@ h1, h2, h3, h4, h5, h6 {
   background-color: var(--color-blue);
 }
 
-/* Hero Interactive Right Console */
+/* Hero Interactive Right Console (Luminous Frosted White Card) */
 .hero-console-card {
-  background: rgba(20, 43, 73, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(40, 120, 213, 0.18);
   border-radius: var(--radius-xl);
   padding: clamp(28px, 3.5vw, 40px);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 20px 48px rgba(20, 43, 73, 0.08);
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -713,7 +713,7 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid var(--color-border-light);
   padding-bottom: 16px;
 }
 
@@ -722,7 +722,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #79B5FA;
+  color: var(--color-navy);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -730,11 +730,12 @@ h1, h2, h3, h4, h5, h6 {
 
 .hero-console-telemetry {
   font-size: 0.75rem;
-  color: #40D89B;
-  background: rgba(64, 216, 155, 0.14);
+  color: var(--color-teal);
+  background: var(--color-teal-light);
+  border: 1px solid rgba(22, 133, 107, 0.2);
   padding: 4px 10px;
   border-radius: var(--radius-full);
-  font-weight: 600;
+  font-weight: 700;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -748,18 +749,20 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .hero-console-item {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #FFFFFF;
+  border: 1px solid var(--color-border-light);
   border-radius: var(--radius-md);
   padding: 16px 20px;
   transition: all var(--transition-fast);
   cursor: pointer;
+  box-shadow: var(--shadow-sm);
 }
 
 .hero-console-item:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(121, 181, 250, 0.4);
+  background: var(--color-pale-blue);
+  border-color: #B8D6F8;
   transform: translateX(4px);
+  box-shadow: var(--shadow-md);
 }
 
 .hero-console-item-top {
@@ -779,29 +782,32 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .badge-grow {
-  background-color: rgba(40, 120, 213, 0.35);
-  color: #A3CCFA;
+  background-color: var(--color-pale-blue);
+  color: var(--color-blue);
+  border: 1px solid rgba(40, 120, 213, 0.2);
 }
 
 .badge-build {
-  background-color: rgba(255, 255, 255, 0.15);
-  color: #FFFFFF;
+  background-color: #E2ECF8;
+  color: var(--color-navy);
+  border: 1px solid rgba(20, 43, 73, 0.15);
 }
 
 .badge-enable {
-  background-color: rgba(22, 133, 107, 0.35);
-  color: #6CE8C3;
+  background-color: var(--color-teal-light);
+  color: var(--color-teal);
+  border: 1px solid rgba(22, 133, 107, 0.2);
 }
 
 .hero-console-tagline {
   font-size: 0.95rem;
   font-weight: 700;
-  color: var(--color-white);
+  color: var(--color-navy);
 }
 
 .hero-console-services {
   font-size: 0.825rem;
-  color: #A6C2E2;
+  color: var(--color-text-muted);
 }
 
 /* Ambient Video Play/Pause Controller */
@@ -810,18 +816,18 @@ h1, h2, h3, h4, h5, h6 {
   align-items: center;
   justify-content: space-between;
   padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--color-border-light);
   font-size: 0.8rem;
-  color: #92B3D8;
+  color: var(--color-text-muted);
 }
 
 .video-toggle-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #CBE0F5;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--color-navy);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
   padding: 6px 14px;
   border-radius: var(--radius-full);
   font-size: 0.75rem;
@@ -830,8 +836,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .video-toggle-btn:hover {
-  background: rgba(255, 255, 255, 0.16);
-  color: var(--color-white);
+  background: var(--color-pale-blue);
+  border-color: var(--color-blue);
+  color: var(--color-blue);
 }
 
 /* ==========================================================================
