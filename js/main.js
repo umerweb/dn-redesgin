@@ -185,7 +185,39 @@ document.addEventListener('DOMContentLoaded', () => {
     animateCanvas();
   }
 
-  // 5. Consultation & Growth Plan Modals
+  // 5. Interactive Pillar Switcher Filter
+  const pillarSwitchBtns = document.querySelectorAll('.pillar-switch-btn');
+  const pillarCards = document.querySelectorAll('.pillar-card');
+
+  if (pillarSwitchBtns.length > 0) {
+    pillarSwitchBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-pillar-filter');
+
+        pillarSwitchBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        pillarCards.forEach(card => {
+          const cardPillar = card.getAttribute('data-pillar');
+          if (filter === 'all' || cardPillar === filter) {
+            card.style.opacity = '1';
+            card.style.transform = '';
+            card.style.display = 'flex';
+            if (filter !== 'all') {
+              card.style.transform = 'translateY(-8px)';
+              card.style.boxShadow = '0 24px 60px rgba(20, 43, 73, 0.18)';
+            }
+          } else {
+            card.style.opacity = '0.35';
+            card.style.transform = 'scale(0.98)';
+            card.style.boxShadow = 'none';
+          }
+        });
+      });
+    });
+  }
+
+  // 6. Consultation & Growth Plan Modals
   const consultationModal = document.getElementById('consultationModal');
   const modalCloseBtns = document.querySelectorAll('[data-modal-close]');
   const openConsultationBtns = document.querySelectorAll('[data-open-consultation]');

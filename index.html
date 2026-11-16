@@ -272,7 +272,7 @@
   </section>
 
   <!-- ==========================================================================
-       Section 3: Our Three Service Pillars
+       Section 3: Our Three Service Pillars (High Contrast, Prominent & Readable)
        ========================================================================== -->
   <section class="pillars-section section-pad" id="services">
     <div class="container">
@@ -284,14 +284,33 @@
         </p>
       </div>
 
+      <!-- Interactive Quick Filter Tabs for Direct Navigation -->
+      <div class="pillar-switcher-wrap">
+        <div class="pillar-switcher" role="tablist" aria-label="Service Pillars">
+          <button type="button" class="pillar-switch-btn active" data-pillar-filter="all">All 3 Pillars</button>
+          <button type="button" class="pillar-switch-btn" data-pillar-filter="grow">01 · GROW (Revenue)</button>
+          <button type="button" class="pillar-switch-btn" data-pillar-filter="build">02 · BUILD (Systems &amp; AI)</button>
+          <button type="button" class="pillar-switch-btn" data-pillar-filter="enable">03 · ENABLE (Execution)</button>
+        </div>
+      </div>
+
       <div class="pillars-grid">
         <!-- Pillar 1: GROW -->
-        <article class="pillar-card pillar-grow">
-          <div class="pillar-card-media">
-            <img src="assets/images/pillar-grow.jpg" alt="Digital growth and performance marketing" class="pillar-card-img">
-            <div class="pillar-card-media-overlay"></div>
-            <span class="pillar-name-badge">GROW</span>
-            <div class="pillar-media-tagline">More Customers. More Revenue.</div>
+        <article class="pillar-card pillar-grow" data-pillar="grow">
+          <!-- Prominent Pillar Identity Header -->
+          <div class="pillar-header-block">
+            <div class="pillar-meta-row">
+              <span class="pillar-num-pill">PILLAR 01</span>
+              <span class="pillar-role-indicator">Revenue &amp; Acquisition</span>
+            </div>
+            <h3 class="pillar-hero-title">GROW.</h3>
+            <div class="pillar-hero-tagline">More Customers. More Revenue.</div>
+          </div>
+
+          <!-- Inset Media Visual -->
+          <div class="pillar-inset-media">
+            <img src="assets/images/pillar-grow.jpg" alt="Digital growth and performance marketing" class="pillar-inset-img">
+            <div class="pillar-media-caption">Inbound Demand &amp; Lead Generation</div>
           </div>
 
           <div class="pillar-body">
@@ -299,7 +318,7 @@
               Reach the right audience, generate quality leads and build lasting customer relationships through effective digital marketing.
             </p>
 
-            <div class="pillar-services-header">Core Capabilities</div>
+            <div class="pillar-services-header">Core Services</div>
             <ul class="pillar-service-list">
               <li class="pillar-service-item">
                 <span class="pillar-service-bullet"></span>
@@ -319,25 +338,38 @@
               </li>
             </ul>
 
+            <!-- Prominent High-Impact Outcome Statement -->
             <div class="pillar-outcome">
-              <span class="pillar-outcome-label">Verified Outcome</span>
+              <span class="pillar-outcome-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Verified Business Outcome
+              </span>
               <p class="pillar-outcome-text">More Leads. Smarter Acquisition. Sustainable Growth.</p>
             </div>
 
-            <a href="#contact" class="pillar-footer-link" data-open-consultation data-service="Growth Strategy & Marketing">
+            <button type="button" class="btn-pillar" data-open-consultation data-service="Growth Strategy & Marketing">
               <span>Explore Growth Services</span>
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </a>
+              <span aria-hidden="true">→</span>
+            </button>
           </div>
         </article>
 
         <!-- Pillar 2: BUILD -->
-        <article class="pillar-card pillar-build">
-          <div class="pillar-card-media">
-            <img src="assets/images/pillar-build.jpg" alt="Digital systems and AI software development" class="pillar-card-img">
-            <div class="pillar-card-media-overlay"></div>
-            <span class="pillar-name-badge">BUILD</span>
-            <div class="pillar-media-tagline">Digital &amp; AI Systems That Scale.</div>
+        <article class="pillar-card pillar-build" data-pillar="build">
+          <!-- Prominent Pillar Identity Header -->
+          <div class="pillar-header-block">
+            <div class="pillar-meta-row">
+              <span class="pillar-num-pill">PILLAR 02</span>
+              <span class="pillar-role-indicator">Digital &amp; AI Systems</span>
+            </div>
+            <h3 class="pillar-hero-title">BUILD.</h3>
+            <div class="pillar-hero-tagline">Digital &amp; AI Systems That Scale.</div>
+          </div>
+
+          <!-- Inset Media Visual -->
+          <div class="pillar-inset-media">
+            <img src="assets/images/pillar-build.jpg" alt="Digital systems and AI software development" class="pillar-inset-img">
+            <div class="pillar-media-caption">Modern Web &amp; Autonomous AI Architecture</div>
           </div>
 
           <div class="pillar-body">
@@ -345,7 +377,7 @@
               Build powerful digital experiences and intelligent business systems that help your organisation work smarter and grow efficiently.
             </p>
 
-            <div class="pillar-services-header">Core Capabilities</div>
+            <div class="pillar-services-header">Core Services</div>
             <ul class="pillar-service-list">
               <li class="pillar-service-item">
                 <span class="pillar-service-bullet"></span>
@@ -369,25 +401,38 @@
               </li>
             </ul>
 
+            <!-- Prominent High-Impact Outcome Statement -->
             <div class="pillar-outcome">
-              <span class="pillar-outcome-label">Verified Outcome</span>
+              <span class="pillar-outcome-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Verified Business Outcome
+              </span>
               <p class="pillar-outcome-text">Better Digital Experiences. Smarter Systems. Stronger Businesses.</p>
             </div>
 
-            <a href="#contact" class="pillar-footer-link" data-open-consultation data-service="Web & AI Systems">
+            <button type="button" class="btn-pillar" data-open-consultation data-service="Web & AI Systems">
               <span>Explore Build Solutions</span>
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </a>
+              <span aria-hidden="true">→</span>
+            </button>
           </div>
         </article>
 
         <!-- Pillar 3: ENABLE -->
-        <article class="pillar-card pillar-enable">
-          <div class="pillar-card-media">
-            <img src="assets/images/pillar-enable.jpg" alt="Team enablement and technical support" class="pillar-card-img">
-            <div class="pillar-card-media-overlay"></div>
-            <span class="pillar-name-badge">ENABLE</span>
-            <div class="pillar-media-tagline">People, IT &amp; Execution Power.</div>
+        <article class="pillar-card pillar-enable" data-pillar="enable">
+          <!-- Prominent Pillar Identity Header -->
+          <div class="pillar-header-block">
+            <div class="pillar-meta-row">
+              <span class="pillar-num-pill">PILLAR 03</span>
+              <span class="pillar-role-indicator">People &amp; Execution</span>
+            </div>
+            <h3 class="pillar-hero-title">ENABLE.</h3>
+            <div class="pillar-hero-tagline">People, IT &amp; Execution Power.</div>
+          </div>
+
+          <!-- Inset Media Visual -->
+          <div class="pillar-inset-media">
+            <img src="assets/images/pillar-enable.jpg" alt="Team enablement and technical support" class="pillar-inset-img">
+            <div class="pillar-media-caption">Consulting, Augmentation &amp; IT Security</div>
           </div>
 
           <div class="pillar-body">
@@ -395,7 +440,7 @@
               Get the expertise, technical support and practical resources required to move your business forward.
             </p>
 
-            <div class="pillar-services-header">Core Capabilities</div>
+            <div class="pillar-services-header">Core Services</div>
             <ul class="pillar-service-list">
               <li class="pillar-service-item">
                 <span class="pillar-service-bullet"></span>
@@ -416,7 +461,10 @@
 
               <!-- Visually Separated IT Support and Cyber Security Support -->
               <div class="pillar-service-divider">
-                <span class="pillar-service-sublabel">Technical Infrastructure &amp; Security</span>
+                <span class="pillar-service-sublabel">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  Technical Infrastructure &amp; Security
+                </span>
               </div>
               <li class="pillar-service-item it-specialist">
                 <span class="pillar-service-bullet"></span>
@@ -428,15 +476,19 @@
               </li>
             </ul>
 
+            <!-- Prominent High-Impact Outcome Statement -->
             <div class="pillar-outcome">
-              <span class="pillar-outcome-label">Verified Outcome</span>
+              <span class="pillar-outcome-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Verified Business Outcome
+              </span>
               <p class="pillar-outcome-text">Expert Support. Faster Execution. Room to Scale.</p>
             </div>
 
-            <a href="#contact" class="pillar-footer-link" data-open-consultation data-service="Execution & Support">
+            <button type="button" class="btn-pillar" data-open-consultation data-service="Execution & Support">
               <span>Explore Enablement</span>
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </a>
+              <span aria-hidden="true">→</span>
+            </button>
           </div>
         </article>
       </div>
