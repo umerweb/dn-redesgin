@@ -96,18 +96,38 @@
   </aside>
 
   <!-- ==========================================================================
-       Section 1: Hero
+       Section 1: Hero (Modern Expansive Banner with Ambient Video & Digital Mesh)
        ========================================================================== -->
   <section class="hero-section" id="hero">
-    <div class="container">
+    <!-- Ambient Background Video Layer -->
+    <div class="hero-bg-video-wrap">
+      <video class="hero-bg-video" id="heroBgVideo" autoplay muted loop playsinline poster="assets/images/hero-copenhagen-tech.jpg">
+        <source src="assets/videos/hero-nordic-ambient.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <!-- Dual Dark Gradient Overlay for Contrast & Accessibility -->
+    <div class="hero-bg-overlay"></div>
+
+    <!-- Interactive Scandinavian Digital Constellation Canvas -->
+    <canvas class="hero-ambient-canvas" id="heroAmbientCanvas"></canvas>
+
+    <!-- Main Hero Content Container (Wide Layout) -->
+    <div class="container hero-container">
       <div class="hero-grid">
         <!-- Hero Copy -->
         <div class="hero-content">
-          <div class="eyebrow">COPENHAGEN · SERVING THE NORDICS</div>
+          <div class="hero-eyebrow">
+            <span class="hero-pulse-dot"></span>
+            <span>COPENHAGEN · SERVING THE NORDICS</span>
+          </div>
+
           <h1 class="hero-main-heading">
             GROW. BUILD. <span class="gradient-word">ENABLE.</span>
           </h1>
+
           <h2 class="hero-headline">Your Business, Powered for the Digital Era.</h2>
+
           <p class="hero-description">
             We help companies across Denmark and the Nordics grow revenue, build strong digital systems, and scale execution through marketing, technology, AI, and expert teams.
           </p>
@@ -119,7 +139,7 @@
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
               </span>
             </button>
-            <button type="button" class="btn btn-secondary btn-lg" data-open-growth-plan>
+            <button type="button" class="btn btn-light-secondary btn-lg" data-open-growth-plan>
               <span>Get Your Growth Plan</span>
             </button>
           </div>
@@ -139,32 +159,56 @@
           </div>
         </div>
 
-        <!-- Hero Visual (Large, High-Quality Nordic Architectural & Tech Environment) -->
-        <div class="hero-visual-wrapper">
-          <div class="hero-visual-frame">
-            <img src="assets/images/hero-copenhagen-tech.jpg" alt="Nordic digital agency and technology environment" class="hero-visual-img" onerror="this.onerror=null; this.src='assets/images/nordic-copenhagen-campus.png';">
-            <div class="hero-visual-overlay"></div>
-
-            <!-- Floating Status Badge -->
-            <div class="hero-floating-stat">
-              <span class="pulse-indicator"></span>
-              <span>Serving Ambitious Nordic Businesses</span>
+        <!-- Hero Modern Mission Console (Interactive Right Column) -->
+        <div class="hero-console-wrapper">
+          <div class="hero-console-card">
+            <div class="hero-console-header">
+              <span class="hero-console-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                DigitalNordic Architecture
+              </span>
+              <div class="hero-console-telemetry">
+                <span class="pulse-indicator"></span>
+                <span>Active Capability</span>
+              </div>
             </div>
 
-            <!-- The Three Pillars Overlay -->
-            <div class="hero-pillars-overlay">
-              <div class="hero-pillar-chip chip-grow">
-                <span class="hero-pillar-chip-badge">GROW</span>
-                <p class="hero-pillar-chip-title">Find, convert and scale revenue</p>
-              </div>
-              <div class="hero-pillar-chip chip-build">
-                <span class="hero-pillar-chip-badge">BUILD</span>
-                <p class="hero-pillar-chip-title">Intelligent systems & platforms</p>
-              </div>
-              <div class="hero-pillar-chip chip-enable">
-                <span class="hero-pillar-chip-badge">ENABLE</span>
-                <p class="hero-pillar-chip-title">IT support & expert execution</p>
-              </div>
+            <div class="hero-console-pillars">
+              <!-- Pillar 1: GROW -->
+              <a href="#services" class="hero-console-item" data-open-consultation data-service="Growth Strategy & Marketing">
+                <div class="hero-console-item-top">
+                  <span class="hero-console-badge badge-grow">01 · GROW</span>
+                  <span class="hero-console-tagline">More Customers. More Revenue.</span>
+                </div>
+                <div class="hero-console-services">SEO · Paid Ads · Social Media · Email Marketing Automation</div>
+              </a>
+
+              <!-- Pillar 2: BUILD -->
+              <a href="#services" class="hero-console-item" data-open-consultation data-service="Web & AI Systems">
+                <div class="hero-console-item-top">
+                  <span class="hero-console-badge badge-build">02 · BUILD</span>
+                  <span class="hero-console-tagline">Digital &amp; AI Systems That Scale.</span>
+                </div>
+                <div class="hero-console-services">Website Dev · Funnels &amp; E-commerce · AI Agents · CRM Systems</div>
+              </a>
+
+              <!-- Pillar 3: ENABLE -->
+              <a href="#services" class="hero-console-item" data-open-consultation data-service="Execution & Support">
+                <div class="hero-console-item-top">
+                  <span class="hero-console-badge badge-enable">03 · ENABLE</span>
+                  <span class="hero-console-tagline">People, IT &amp; Execution Power.</span>
+                </div>
+                <div class="hero-console-services">Team Augmentation · Consultancy · Training · IT &amp; Cyber Security Support</div>
+              </a>
+            </div>
+
+            <!-- Video Ambient Control & Location Indicator -->
+            <div class="hero-video-control">
+              <span>Copenhagen, Denmark · Nordic Ecosystem</span>
+              <button type="button" class="video-toggle-btn" id="videoToggleBtn" aria-label="Toggle ambient video">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                <span id="videoToggleText">Pause Ambient Video</span>
+              </button>
             </div>
           </div>
         </div>
@@ -280,7 +324,7 @@
               <p class="pillar-outcome-text">More Leads. Smarter Acquisition. Sustainable Growth.</p>
             </div>
 
-            <a href="#contact" class="pillar-footer-link" data-open-consultation>
+            <a href="#contact" class="pillar-footer-link" data-open-consultation data-service="Growth Strategy & Marketing">
               <span>Explore Growth Services</span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
             </a>
@@ -330,7 +374,7 @@
               <p class="pillar-outcome-text">Better Digital Experiences. Smarter Systems. Stronger Businesses.</p>
             </div>
 
-            <a href="#contact" class="pillar-footer-link" data-open-consultation>
+            <a href="#contact" class="pillar-footer-link" data-open-consultation data-service="Web & AI Systems">
               <span>Explore Build Solutions</span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
             </a>
@@ -389,7 +433,7 @@
               <p class="pillar-outcome-text">Expert Support. Faster Execution. Room to Scale.</p>
             </div>
 
-            <a href="#contact" class="pillar-footer-link" data-open-consultation>
+            <a href="#contact" class="pillar-footer-link" data-open-consultation data-service="Execution & Support">
               <span>Explore Enablement</span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
             </a>
@@ -433,7 +477,7 @@
 
             <div class="ai-highlight-card">
               <div class="ai-highlight-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
               </div>
               <h4>Intelligent Business Systems</h4>
               <p>Predictive automation, automated document extraction, and smart process streamlining.</p>
@@ -448,7 +492,7 @@
             </div>
           </div>
 
-          <button type="button" class="btn btn-white btn-lg" data-open-consultation>
+          <button type="button" class="btn btn-white btn-lg" data-open-consultation data-service="Web & AI Systems">
             <span>Explore AI Solutions</span>
             <span class="btn-arrow" aria-hidden="true">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>

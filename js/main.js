@@ -81,7 +81,111 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   window.addEventListener('scroll', updateScrollspy, { passive: true });
 
-  // 4. Consultation & Growth Plan Modals
+  // 4. Hero Background Video Controller & Canvas Constellation
+  const heroVideo = document.getElementById('heroBgVideo');
+  const videoToggleBtn = document.getElementById('videoToggleBtn');
+  const videoToggleText = document.getElementById('videoToggleText');
+
+  if (heroVideo && videoToggleBtn) {
+    videoToggleBtn.addEventListener('click', () => {
+      if (heroVideo.paused) {
+        heroVideo.play();
+        if (videoToggleText) videoToggleText.textContent = 'Pause Ambient Video';
+        videoToggleBtn.classList.remove('is-paused');
+      } else {
+        heroVideo.pause();
+        if (videoToggleText) videoToggleText.textContent = 'Play Ambient Video';
+        videoToggleBtn.classList.add('is-paused');
+      }
+    });
+  }
+
+  // Modern Scandinavian Digital Mesh / Constellation Canvas
+  const canvas = document.getElementById('heroAmbientCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let width = (canvas.width = canvas.offsetWidth);
+    let height = (canvas.height = canvas.offsetHeight);
+
+    const particles = [];
+    const particleCount = Math.min(Math.floor(width / 32), 48);
+    let mouse = { x: -1000, y: -1000 };
+
+    for (let i = 0; i < particleCount; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        radius: Math.random() * 2 + 1.2,
+      });
+    }
+
+    const onResize = () => {
+      width = canvas.width = canvas.offsetWidth;
+      height = canvas.height = canvas.offsetHeight;
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+
+    window.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    }, { passive: true });
+
+    const animateCanvas = () => {
+      ctx.clearRect(0, 0, width, height);
+
+      // Draw connecting lines
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < 130) {
+            const alpha = (1 - dist / 130) * 0.22;
+            ctx.strokeStyle = `rgba(121, 181, 250, ${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Update & render particles
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        // Subtle mouse repulsion / attraction
+        const mdx = mouse.x - p.x;
+        const mdy = mouse.y - p.y;
+        const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+        if (mdist < 140) {
+          p.x -= (mdx / mdist) * 0.6;
+          p.y -= (mdy / mdist) * 0.6;
+        }
+
+        ctx.fillStyle = 'rgba(121, 181, 250, 0.7)';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      requestAnimationFrame(animateCanvas);
+    };
+
+    animateCanvas();
+  }
+
+  // 5. Consultation & Growth Plan Modals
   const consultationModal = document.getElementById('consultationModal');
   const modalCloseBtns = document.querySelectorAll('[data-modal-close]');
   const openConsultationBtns = document.querySelectorAll('[data-open-consultation]');
@@ -91,14 +195,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const consultationForm = document.getElementById('consultationForm');
   const modalSuccessState = document.getElementById('modalSuccessState');
 
-  const openModal = (type = 'consultation') => {
+  const openModal = (type = 'consultation', selectedService = null) => {
     if (!consultationModal) return;
     if (type === 'growth-plan') {
       if (modalTitle) modalTitle.textContent = 'Get Your Custom Growth Plan';
       if (modalServiceSelect) modalServiceSelect.value = 'Growth Strategy & Marketing';
     } else {
       if (modalTitle) modalTitle.textContent = 'Book a Consultation';
-      if (modalServiceSelect) modalServiceSelect.value = 'Comprehensive Digital Partnership';
+      if (modalServiceSelect) {
+        modalServiceSelect.value = selectedService || 'Comprehensive Digital Partnership';
+      }
     }
 
     if (consultationForm) consultationForm.style.display = 'block';
@@ -121,7 +227,8 @@ document.addEventListener('DOMContentLoaded', () => {
   openConsultationBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      openModal('consultation');
+      const service = btn.getAttribute('data-service');
+      openModal('consultation', service);
     });
   });
 
@@ -165,7 +272,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 5. Newsletter Subscription Handling
+  // 6. Newsletter Subscription Handling
   const newsletterForm = document.getElementById('newsletterForm');
   const newsletterInput = document.getElementById('newsletterInput');
   const newsletterFeedback = document.getElementById('newsletterFeedback');
@@ -188,7 +295,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 6. Interactive AI Pipeline Step Simulator
+  // 7. Interactive AI Pipeline Step Simulator
   const pipelineSteps = document.querySelectorAll('.pipeline-step');
   if (pipelineSteps.length > 0) {
     let currentStep = 0;
@@ -204,7 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 2800);
   }
 
-  // 7. Toast Notification Utility
+  // 8. Toast Notification Utility
   function showToast(message) {
     let toast = document.querySelector('.toast-notice');
     if (!toast) {
@@ -225,13 +332,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 4000);
   }
 
-  // 8. Dynamic Copyright Year
+  // 9. Dynamic Copyright Year
   const yearEl = document.querySelector('[data-year]');
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
   }
 
-  // 9. Escape Key Closes Any Open Overlay
+  // 10. Escape Key Closes Any Open Overlay
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeModal();
