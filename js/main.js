@@ -378,3 +378,65 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+
+
+  // 11. Header Design Switcher Dropdown Toggle
+  const designDropdownBtn = document.querySelector('.design-dropdown-btn');
+  const designSwitcher = document.querySelector('.header-design-switcher');
+
+  if (designDropdownBtn && designSwitcher) {
+    designDropdownBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      designSwitcher.classList.toggle('open');
+      const expanded = designSwitcher.classList.contains('open');
+      designDropdownBtn.setAttribute('aria-expanded', expanded);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!designSwitcher.contains(e.target)) {
+        designSwitcher.classList.remove('open');
+        designDropdownBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  // 12. Floating Pillar Navigation Dock (GROW, BUILD, ENABLE)
+  const dockPills = document.querySelectorAll('.floating-pillar-dock .dock-pill');
+  dockPills.forEach(pill => {
+    pill.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetPillar = pill.getAttribute('data-pillar-nav');
+      const targetEl = document.getElementById(`pillar-${targetPillar}`);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        const servicesSection = document.getElementById('services');
+        if (servicesSection) servicesSection.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      dockPills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+    });
+  });
+
+  // Track scroll position to update active floating pillar dock pill
+  const pillarSections = [
+    { id: 'pillar-grow', pill: document.querySelector('.dock-pill.pill-grow') },
+    { id: 'pillar-build', pill: document.querySelector('.dock-pill.pill-build') },
+    { id: 'pillar-enable', pill: document.querySelector('.dock-pill.pill-enable') }
+  ];
+
+  window.addEventListener('scroll', () => {
+    const scrollPos = window.scrollY + window.innerHeight / 2;
+    pillarSections.forEach(item => {
+      const el = document.getElementById(item.id);
+      if (el && item.pill) {
+        const top = el.offsetTop;
+        const bottom = top + el.offsetHeight;
+        if (scrollPos >= top && scrollPos <= bottom) {
+          dockPills.forEach(p => p.classList.remove('active'));
+          item.pill.classList.add('active');
+        }
+      }
+    });
+  }, { passive: true });

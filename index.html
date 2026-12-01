@@ -45,6 +45,37 @@
 
         <!-- Header Actions -->
         <div class="header-actions">
+          <!-- Design Variations Dropdown -->
+          <div class="header-design-switcher">
+            <button type="button" class="design-dropdown-btn" aria-expanded="false" aria-haspopup="true">
+              <span>Design: <strong>01 Daylight</strong></span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="design-dropdown-menu">
+              <a href="index.html" class="design-dropdown-item active">
+                <span class="design-item-num">01</span>
+                <div>
+                  <strong>Daylight Studio</strong>
+                  <small>3-Column Card Architecture</small>
+                </div>
+              </a>
+              <a href="design-02.html" class="design-dropdown-item">
+                <span class="design-item-num">02</span>
+                <div>
+                  <strong>Architectural Monolith</strong>
+                  <small>Alternating Full-Width Bays</small>
+                </div>
+              </a>
+              <a href="design-03.html" class="design-dropdown-item">
+                <span class="design-item-num">03</span>
+                <div>
+                  <strong>Executive Flagship</strong>
+                  <small>Interactive Horizon Command Deck</small>
+                </div>
+              </a>
+            </div>
+          </div>
+
           <button type="button" class="btn btn-primary btn-consultation" data-open-consultation>
             <span>Book a Consultation</span>
             <span class="btn-arrow" aria-hidden="true">
@@ -296,7 +327,7 @@
 
       <div class="pillars-grid">
         <!-- Pillar 1: GROW -->
-        <article class="pillar-card pillar-grow" data-pillar="grow">
+        <article class="pillar-card pillar-grow" id="pillar-grow" data-pillar="grow">
           <!-- Prominent Pillar Identity Header -->
           <div class="pillar-header-block">
             <div class="pillar-meta-row">
@@ -355,7 +386,7 @@
         </article>
 
         <!-- Pillar 2: BUILD -->
-        <article class="pillar-card pillar-build" data-pillar="build">
+        <article class="pillar-card pillar-build" id="pillar-build" data-pillar="build">
           <!-- Prominent Pillar Identity Header -->
           <div class="pillar-header-block">
             <div class="pillar-meta-row">
@@ -418,7 +449,7 @@
         </article>
 
         <!-- Pillar 3: ENABLE -->
-        <article class="pillar-card pillar-enable" data-pillar="enable">
+        <article class="pillar-card pillar-enable" id="pillar-enable" data-pillar="enable">
           <!-- Prominent Pillar Identity Header -->
           <div class="pillar-header-block">
             <div class="pillar-meta-row">
@@ -1340,6 +1371,23 @@
   </div>
 
   <!-- Scripts -->
+    <!-- Floating Pillar Navigation Dock (Switch between GROW, BUILD, ENABLE) -->
+  <nav class="floating-pillar-dock" aria-label="Quick Pillar Navigation">
+    <span class="dock-label">Jump to Pillar:</span>
+    <a href="#pillar-grow" class="dock-pill pill-grow active" data-pillar-nav="grow">
+      <span class="dock-pill-dot"></span>
+      <span>01 · GROW</span>
+    </a>
+    <a href="#pillar-build" class="dock-pill pill-build" data-pillar-nav="build">
+      <span class="dock-pill-dot"></span>
+      <span>02 · BUILD</span>
+    </a>
+    <a href="#pillar-enable" class="dock-pill pill-enable" data-pillar-nav="enable">
+      <span class="dock-pill-dot"></span>
+      <span>03 · ENABLE</span>
+    </a>
+  </nav>
+
   <script src="js/main.js"></script>
 </body>
 </html>
