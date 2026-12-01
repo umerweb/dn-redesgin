@@ -1,0 +1,169 @@
+/* ==========================================================================
+   DigitalNordic – Design 02: Copenhagen Flagship & Kinetic Showcase
+   Extends agency-01 base tokens with a distinct Deep Navy flagship hero,
+   horizontal pillar bands, and light Pale Blue AI showcase
+   ========================================================================== */
+
+@import url('agency-01.css');
+
+/* Design 02 Hero: Deep Navy Flagship with Ambient Video */
+.hero-flagship {
+  position: relative;
+  min-height: clamp(680px, 88vh, 880px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--navy);
+  color: var(--white);
+  padding: clamp(72px, 8vw, 120px) 0 48px;
+  overflow: hidden;
+}
+.hero-flagship-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.28;
+  z-index: 1;
+}
+.hero-flagship-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(20, 43, 73, 0.92) 0%, rgba(20, 43, 73, 0.72) 55%, rgba(40, 120, 213, 0.35) 100%);
+  z-index: 2;
+}
+.hero-flagship-inner {
+  position: relative;
+  z-index: 3;
+  max-width: 880px;
+}
+.hero-flagship .hero-eyebrow { color: #8AC2FF; }
+.hero-flagship .hero-title { color: var(--white); }
+.hero-flagship .hero-title span { color: #6EB5FF; }
+.hero-flagship .hero-headline { color: #E2EEF9; }
+.hero-flagship .hero-desc { color: #B4C9E0; }
+.hero-flagship .btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--white);
+}
+.hero-flagship .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--white);
+}
+
+.hero-flagship-bar {
+  position: relative;
+  z-index: 3;
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.flagship-bar-card {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 20px 24px;
+  transition: transform 0.3s var(--ease), background 0.3s ease;
+}
+.flagship-bar-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.12);
+}
+.flagship-bar-card small {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #7BB8F7;
+  margin-bottom: 6px;
+}
+.flagship-bar-card:last-child small { color: #5BE3B9; }
+.flagship-bar-card strong { font-size: 1.05rem; color: var(--white); display: block; margin-bottom: 4px; }
+.flagship-bar-card span { font-size: 0.85rem; color: #B4C9E0; }
+
+/* Design 02 Section 3: Horizontal Alternating Pillar Bands */
+.pillar-bands { display: flex; flex-direction: column; gap: 36px; }
+.pillar-band {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+  transition: box-shadow 0.35s var(--ease);
+}
+.pillar-band:hover { box-shadow: 0 20px 48px rgba(20, 43, 73, 0.08); }
+.pillar-band.grow { border-left: 6px solid var(--blue); }
+.pillar-band.build { border-left: 6px solid var(--navy); }
+.pillar-band.enable { border-left: 6px solid var(--teal); }
+.pillar-band-img { height: 340px; border-radius: 10px; overflow: hidden; }
+.pillar-band-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease); }
+.pillar-band:hover .pillar-band-img img { transform: scale(1.04); }
+
+.band-services {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 24px;
+  list-style: none;
+  margin: 20px 0 24px;
+}
+.band-services li {
+  padding: 8px 0;
+  border-bottom: 1px solid #EEF2F7;
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.band-services li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+  flex-shrink: 0;
+}
+.pillar-band.enable .band-services li::before { background: var(--teal); }
+
+/* Design 02 Section 4: Light Pale Blue AI Showcase */
+.ai-light-section {
+  background: var(--pale-blue);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.ai-light-section .ai-item {
+  background: var(--white);
+  border: 1px solid var(--border);
+  color: var(--navy);
+}
+.ai-light-section .ai-item:hover {
+  border-color: var(--blue);
+  background: var(--white);
+  box-shadow: 0 8px 24px rgba(40, 120, 213, 0.1);
+}
+
+/* Design 02 Section 6: Dark Navy Process */
+.process-dark { background: var(--navy); color: var(--white); }
+.process-dark .eyebrow { color: #7BB8F7; }
+.process-dark h2 { color: var(--white); }
+.process-dark .process-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.process-dark .process-num { color: #7BB8F7; }
+.process-dark .process-card h3 { color: var(--white); }
+.process-dark .process-card p { color: #B8CCE2; }
+
+@media (max-width: 960px) {
+  .hero-flagship-bar, .pillar-band, .band-services { grid-template-columns: 1fr; }
+  .pillar-band { padding: 28px 24px; }
+  .pillar-band-img { height: 240px; }
+}
